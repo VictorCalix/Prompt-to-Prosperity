@@ -123,7 +123,7 @@ const eligibilityMeter = document.querySelector("#eligibilityMeter");
 const eligibilityStatus = document.querySelector("#eligibilityStatus");
 const applyButton = document.querySelector("#applyButton");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const businessRibbonTrack = document.querySelector("#businessRibbonTrack");
+const businessRibbonTracks = document.querySelectorAll(".business-ribbon-track");
 const directoryScrollContainers = document.querySelectorAll(".directory-scroll");
 const postulationLinks = document.querySelectorAll("[data-postulation-link]");
 let allMembers = [];
@@ -839,21 +839,25 @@ function normalizeRibbonImage(image) {
   }
 }
 
-async function renderBusinessRibbon() {
-  if (!businessRibbonTrack) {
+async function renderBusinessRibbons() {
+  if (businessRibbonTracks.length === 0) {
     return;
   }
 
   const files = await loadBusinessRibbonAssets();
-  businessRibbonTrack.innerHTML = "";
-  businessRibbonTrack.classList.toggle("is-empty", files.length === 0);
+  businessRibbonTracks.forEach((track) => renderBusinessRibbon(track, files));
+}
+
+function renderBusinessRibbon(track, files) {
+  track.innerHTML = "";
+  track.classList.toggle("is-empty", files.length === 0);
 
   if (files.length === 0) {
     return;
   }
 
   // Misma velocidad sin importar cuántos logos haya.
-  businessRibbonTrack.style.animationDuration = `${files.length * 2.6}s`;
+  track.style.animationDuration = `${files.length * 2.6}s`;
 
   [...files, ...files].forEach((file) => {
     const item = document.createElement("div");
@@ -866,7 +870,7 @@ async function renderBusinessRibbon() {
     image.addEventListener("load", () => normalizeRibbonImage(image), { once: true });
 
     item.appendChild(image);
-    businessRibbonTrack.appendChild(item);
+    track.appendChild(item);
   });
 }
 
@@ -1111,6 +1115,11 @@ videoDialog?.addEventListener("close", () => {
 
 moduleCards.forEach((card) => {
   card.addEventListener("click", () => toggleModuleCard(card));
+  // Mouse, touchpad o lápiz: gira al pasar. Con el dedo solo cuenta el toque (click).
+  card.addEventListener("pointerenter", (event) => {
+    card.classList.toggle("is-hovered", event.pointerType !== "touch");
+  });
+  card.addEventListener("pointerleave", () => card.classList.remove("is-hovered"));
 });
 
 benefitsMore?.addEventListener("click", toggleBenefits);
@@ -1189,7 +1198,7 @@ updateBenefitsLabel();
 updateEligibility();
 refreshCountLabels();
 renderDirectory();
-renderBusinessRibbon();
+renderBusinessRibbons();
 updateDirectoryScrollStates();
 setupReveal();
 greet();
