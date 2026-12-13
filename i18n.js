@@ -2,6 +2,7 @@
 // El español vive en el HTML. Aquí solo va el inglés, por clave:
 // - data-i18n="clave" reemplaza el contenido del elemento.
 // - data-i18n-attr="atributo:clave;otro:clave" reemplaza atributos (alt, aria-label, placeholder...).
+// - data-en="texto en inglés" es para el texto propio de cada perfil (pages/): se escribe en la misma página.
 // El idioma elegido se recuerda en el navegador y también se puede forzar con ?lang=en en la URL.
 (function () {
   const STORAGE_KEY = "p2p-lang";
@@ -93,12 +94,19 @@
 
     "results.eyebrow": "Results",
     "results.title": "Expected impact",
+    "results.lead": "What every participant takes back to their business after completing the program.",
     "results.1": "Higher productivity",
+    "results.1.text": "Less time on repetitive tasks and more time to grow the business.",
     "results.2": "Stronger digital presence",
+    "results.2.text": "Posts, campaigns and a consistent brand on social media.",
     "results.3": "Better customer service",
+    "results.3.text": "Clear messages and organized customer data to respond better.",
     "results.4": "More efficient, optimized processes",
+    "results.4.text": "Inventory, schedules and tasks organized with the help of SI.",
     "results.5": "Data-driven decisions",
+    "results.5.text": "Clear sales, customer and cost information to spot opportunities.",
     "results.6": "Bilingual materials to reach new markets",
+    "results.6.text": "Content in Spanish and English to introduce the business to more customers, in Honduras and abroad.",
 
     "stats.eyebrow": "Our numbers · Cohort 1",
     "stats.title": "212 applications, 40 selected",
@@ -273,7 +281,24 @@
     "community.filters": "Business filters",
     "community.generation": "Cohort",
     "community.category": "Category",
-    "community.all": "All"
+    "community.all": "All",
+    "community.viewProfile": "View {name}'s profile",
+    "community.logo": "{name} logo",
+    "community.photo": "{name} photo preview",
+
+    "profile.back": "Back to community",
+    "profile.member": "Member",
+    "profile.business": "Business",
+    "profile.bio": "Biography",
+    "profile.bioSoon": "Biography coming soon.",
+    "profile.about": "About the business",
+    "profile.facts": "Quick facts",
+    "profile.role": "Role",
+    "profile.area": "Area",
+    "profile.industry": "Industry",
+    "profile.location": "Location",
+    "profile.generation": "Cohort",
+    "profile.website": "Website"
   };
 
   const esContent = new WeakMap();
@@ -307,6 +332,14 @@
       }
 
       element.innerHTML = t(element.dataset.i18n, esContent.get(element));
+    });
+
+    root.querySelectorAll("[data-en]:not(meta)").forEach((element) => {
+      if (!esContent.has(element)) {
+        esContent.set(element, element.textContent);
+      }
+
+      element.textContent = lang === "en" ? element.dataset.en : esContent.get(element);
     });
 
     root.querySelectorAll("[data-i18n-attr]").forEach((element) => {

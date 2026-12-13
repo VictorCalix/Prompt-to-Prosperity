@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="p2p-generation" content="Generación 1">
-  <meta name="p2p-category" content="Salud">
+  <meta name="p2p-generation" content="Generación 1" data-en="Cohort 1">
+  <meta name="p2p-category" content="Salud" data-en="Health">
   <title>Clínica Dental Dr. Bany Fajardo | Prompt to Prosperity</title>
   <link rel="icon" type="image/png" href="../../assets/Logos/favicon-bot.png">
   <link rel="apple-touch-icon" href="../../assets/Logos/favicon-bot.png">
@@ -13,43 +13,47 @@
 <body>
   <header class="site-header">
     <div class="header-identity">
-      <a class="brand" href="../../index.html#inicio" aria-label="Ir al inicio">
+      <a class="brand" href="../../index.html#inicio" aria-label="Ir al inicio" data-i18n-attr="aria-label:nav.home">
         <img class="brand-logo" src="../../assets/Logos/Logo%20Grande.png" alt="Prompt to Prosperity">
       </a>
+      <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
-    <nav class="site-nav" aria-label="Navegación principal">
-      <a href="../../index.html#programa">Programa</a>
-      <a href="../../comunidad.html">Comunidad</a>
-      <a href="../../index.html#sobre">Conócenos</a>
-      <a class="nav-pill" href="../../index.html#postulacion">¡Postúlate!</a>
+    <nav class="site-nav" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.label">
+      <a href="../../index.html#programa" data-i18n="nav.program">Programa</a>
+      <a href="../../comunidad.html" data-i18n="nav.community">Comunidad</a>
+      <a href="../../index.html#sobre" data-i18n="nav.about">Conócenos</a>
+      <a class="nav-pill" href="../../index.html#postulacion" data-i18n="nav.apply">¡Postúlate!</a>
     </nav>
   </header>
 
   <main class="profile-main">
-    <a class="back-link" href="../../comunidad.html">Volver a comunidad</a>
+    <a class="back-link" href="../../comunidad.html" data-i18n="profile.back">Volver a comunidad</a>
     <section class="profile-hero">
       <div class="profile-photo">CD<img src="../../assets/Negocios%20Cinta/clinica-dental-dr-bany-fajardo.png" alt="Logo de Clínica Dental Dr. Bany Fajardo" onerror="this.remove()"></div>
       <div class="profile-copy">
-        <p class="eyebrow">Negocio</p>
+        <p class="eyebrow" data-i18n="profile.business">Negocio</p>
         <h1>Clínica Dental Dr. Bany Fajardo</h1>
-        <p>Salud. Atención odontológica integral para niños, jóvenes y adultos.</p>
+        <p data-en="Health. Comprehensive dental care for children, young people and adults.">Salud. Atención odontológica integral para niños, jóvenes y adultos.</p>
       </div>
     </section>
 
     <section class="profile-grid">
       <article class="profile-card">
-        <h2>Sobre el negocio</h2>
-        <p>
+        <h2 data-i18n="profile.about">Sobre el negocio</h2>
+        <p data-en="Offers orthodontics, pediatric dentistry, endodontics, general dentistry, dental prosthetics and smile design, with digital tools to improve communication and the patient experience.">
           Ofrece ortodoncia, odontopediatría, endodoncia, odontología general, prótesis dentales y diseño de sonrisa, con herramientas digitales para mejorar la comunicación y la experiencia del paciente.
         </p>
       </article>
       <article class="profile-card">
-        <h2>Datos rápidos</h2>
+        <h2 data-i18n="profile.facts">Datos rápidos</h2>
         <ul>
-          <li>Rubro: Salud</li>
-          <li>Ubicación: La Unión, Lempira</li>
-          <li>Generación: 1</li>
-          <li>Sitio web: <a href="https://www.drbany.com" target="_blank" rel="noopener">drbany.com</a></li>
+          <li><span data-i18n="profile.industry">Rubro</span>: <span data-en="Health">Salud</span></li>
+          <li><span data-i18n="profile.location">Ubicación</span>: La Unión, Lempira</li>
+          <li><span data-i18n="profile.generation">Generación</span>: 1</li>
+          <li><span data-i18n="profile.website">Sitio web</span>: <a href="https://www.drbany.com" target="_blank" rel="noopener">drbany.com</a></li>
           <li>Instagram: <a href="https://www.instagram.com/clinicadental_drbany/" target="_blank" rel="noopener">@clinicadental_drbany</a></li>
           <li>TikTok: <a href="https://www.tiktok.com/@clinicadental_drbany" target="_blank" rel="noopener">@clinicadental_drbany</a></li>
           <li>Facebook: <a href="https://www.facebook.com/clinicadentaldr.banyfajardo" target="_blank" rel="noopener">Clínica Dental Dr. Bany Fajardo</a></li>
@@ -59,7 +63,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Nuestras redes:</p>
+    <p data-i18n="footer.social">Nuestras redes:</p>
     <div class="footer-links">
       <a class="social-link social-instagram" href="https://www.instagram.com/prompttoprosperity/" target="_blank" rel="noopener" aria-label="Instagram de Prompt to Prosperity">
         <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.4" cy="6.7" r="1"></circle></svg>
@@ -87,5 +91,7 @@
       </a>
     </div>
   </footer>
+
+  <script src="../../i18n.js"></script>
 </body>
 </html>

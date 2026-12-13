@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hector Sagova | Prompt to Prosperity</title>
+  <meta name="p2p-order" content="8">
+  <title>Meylin Velasquez | Prompt to Prosperity</title>
   <link rel="icon" type="image/png" href="../../assets/Logos/favicon-bot.png">
   <link rel="apple-touch-icon" href="../../assets/Logos/favicon-bot.png">
   <link rel="stylesheet" href="../../styles.css">
@@ -11,49 +12,52 @@
 <body>
   <header class="site-header">
     <div class="header-identity">
-      <a class="brand" href="../../index.html#inicio" aria-label="Ir al inicio">
+      <a class="brand" href="../../index.html#inicio" aria-label="Ir al inicio" data-i18n-attr="aria-label:nav.home">
         <img class="brand-logo" src="../../assets/Logos/Logo%20Grande.png" alt="Prompt to Prosperity">
       </a>
+      <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
-    <nav class="site-nav" aria-label="Navegación principal">
-      <a href="../../index.html#programa">Programa</a>
-      <a href="../../comunidad.html">Comunidad</a>
-      <a href="../../index.html#sobre">Conócenos</a>
-      <a class="nav-pill" href="../../index.html#postulacion">¡Postúlate!</a>
+    <nav class="site-nav" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.label">
+      <a href="../../index.html#programa" data-i18n="nav.program">Programa</a>
+      <a href="../../comunidad.html" data-i18n="nav.community">Comunidad</a>
+      <a href="../../index.html#sobre" data-i18n="nav.about">Conócenos</a>
+      <a class="nav-pill" href="../../index.html#postulacion" data-i18n="nav.apply">¡Postúlate!</a>
     </nav>
   </header>
 
   <main class="profile-main">
-    <a class="back-link" href="../../comunidad.html">Volver a comunidad</a>
+    <a class="back-link" href="../../comunidad.html" data-i18n="profile.back">Volver a comunidad</a>
     <section class="profile-hero">
-      <div class="profile-photo">VC</div>
+      <div class="profile-photo">MV</div>
       <div class="profile-copy">
-        <p class="eyebrow">Miembro</p>
-        <h1>Hector Sagova</h1>
-        <p>Mentor digital. Apoya en herramientas de SI, productividad y presencia digital.</p>
+        <p class="eyebrow" data-i18n="profile.member">Miembro</p>
+        <h1>Meylin Velasquez</h1>
+        <p data-en="SI Platforms Technician. Works on the technical side of the SI platforms.">Gestión técnica de plataformas de SI. Trabaja en la parte técnica de las plataformas de SI.</p>
       </div>
     </section>
 
     <section class="profile-grid">
       <article class="profile-card">
-        <h2>Biografía</h2>
-        <p>
-          Espacio para agregar experiencia, áreas de mentoría, proyectos previos y forma de apoyar a emprendedores.
+        <h2 data-i18n="profile.bio">Biografía</h2>
+        <p data-i18n="profile.bioSoon">
+          Biografía próximamente.
         </p>
       </article>
       <article class="profile-card">
-        <h2>Datos rápidos</h2>
+        <h2 data-i18n="profile.facts">Datos rápidos</h2>
         <ul>
-          <li>Rol: Mentor digital</li>
-          <li>Área: SI y productividad</li>
-          <li>Estado: Perfil de ejemplo</li>
+          <li><span data-i18n="profile.role">Rol</span>: <span data-en="SI Platforms Technician">Gestión técnica de plataformas de SI</span></li>
+          <li><span data-i18n="profile.area">Área</span>: <span data-en="SI platforms">Plataformas de SI</span></li>
         </ul>
       </article>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Nuestras redes:</p>
+    <p data-i18n="footer.social">Nuestras redes:</p>
     <div class="footer-links">
       <a class="social-link social-instagram" href="https://www.instagram.com/prompttoprosperity/" target="_blank" rel="noopener" aria-label="Instagram de Prompt to Prosperity">
         <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.4" cy="6.7" r="1"></circle></svg>
@@ -81,5 +85,7 @@
       </a>
     </div>
   </footer>
+
+  <script src="../../i18n.js"></script>
 </body>
 </html>

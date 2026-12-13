@@ -16,6 +16,15 @@ function toWebPath(filePath) {
   return filePath.split(path.sep).join("/");
 }
 
+// Posicion definida en la pagina con <meta name="p2p-order" content="1">.
+// Sin ese metadato, la pagina va al final en orden alfabetico.
+function readOrder(webPath) {
+  const html = fs.readFileSync(path.join(rootDir, webPath), "utf8");
+  const match = html.match(/<meta name="p2p-order" content="(\d+)"/);
+
+  return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER;
+}
+
 function listHtmlFiles(relativeDir) {
   const absoluteDir = path.join(rootDir, relativeDir);
 
@@ -27,7 +36,11 @@ function listHtmlFiles(relativeDir) {
     .readdirSync(absoluteDir, { withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith(".html"))
     .map((entry) => toWebPath(path.join(relativeDir, entry.name)))
-    .sort((first, second) => first.localeCompare(second, "es", { sensitivity: "base" }));
+    .map((webPath) => ({ webPath, order: readOrder(webPath) }))
+    .sort((first, second) =>
+      first.order - second.order || first.webPath.localeCompare(second.webPath, "es", { sensitivity: "base" })
+    )
+    .map(({ webPath }) => webPath);
 }
 
 function listBusinessRibbonFiles() {

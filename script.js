@@ -18,15 +18,15 @@ const businessRibbonManifestUrl = "assets/Negocios%20Cinta/manifest.json";
 const legacyMembers = [
   {
     name: "Katheryne Lara",
-    role: "Coordinación de proyecto",
+    role: "Líder de proyecto y estratega del programa de SI",
     description: "Organiza actividades, alianzas y seguimiento de los emprendedores.",
     initials: "KL",
     url: "pages/miembros/Katheryne-Lara.html"
   },
   {
     name: "Victor Calix",
-    role: "Mentor digital",
-    description: "Apoya en herramientas de SI, productividad y presencia digital.",
+    role: "Desarrollo web",
+    description: "Desarrolla el sitio web de Prompt to Prosperity.",
     initials: "VC",
     url: "pages/miembros/Victor-Calix.html"
   }
@@ -126,6 +126,7 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 const businessRibbonTrack = document.querySelector("#businessRibbonTrack");
 const directoryScrollContainers = document.querySelectorAll(".directory-scroll");
 const postulationLinks = document.querySelectorAll("[data-postulation-link]");
+let allMembers = [];
 let allBusinesses = [];
 const ribbonImageCache = new Map();
 
@@ -222,21 +223,38 @@ async function loadProfileCard(url) {
   const html = await response.text();
   const page = new DOMParser().parseFromString(html, "text/html");
   const name = page.querySelector(".profile-copy h1")?.textContent.trim();
-  const summary = page.querySelector(".profile-copy h1 + p")?.textContent.trim() || "";
+  const summaryElement = page.querySelector(".profile-copy h1 + p");
+  const generationMeta = page.querySelector("meta[name='p2p-generation']");
+  const categoryMeta = page.querySelector("meta[name='p2p-category']");
   const initials = page.querySelector(".profile-photo")?.textContent.trim() || getInitials(name || "");
-  const generation = page.querySelector("meta[name='p2p-generation']")?.content.trim() || "Sin generación";
-  const category = page.querySelector("meta[name='p2p-category']")?.content.trim();
-  const [role, ...descriptionParts] = summary.split(". ");
+  const { role, description } = splitSummary(summaryElement?.textContent.trim() || "");
+  const english = splitSummary(summaryElement?.dataset.en || "");
 
   return {
     name: name || url.split("/").pop().replace(".html", "").replace(/-/g, " "),
     role: role || "Perfil",
-    description: descriptionParts.join(". ") || summary || "Perfil disponible en la comunidad.",
+    description: description || "Perfil disponible en la comunidad.",
     initials,
     url,
-    generation,
-    category: category || role || "Sin categoría"
+    generation: generationMeta?.content.trim() || "Sin generación",
+    category: categoryMeta?.content.trim() || role || "Sin categoría",
+    en: {
+      ...english,
+      generation: generationMeta?.dataset.en,
+      category: categoryMeta?.dataset.en
+    }
   };
+}
+
+// "Rol. Descripción" -> sus dos partes.
+function splitSummary(summary) {
+  const [role, ...descriptionParts] = summary.split(". ");
+  return { role, description: descriptionParts.join(". ") || summary };
+}
+
+// Texto del perfil en el idioma activo; si falta el inglés, queda en español.
+function profileText(item, key) {
+  return (window.i18n?.lang === "en" && item.en?.[key]) || item[key];
 }
 
 async function loadDirectoryItems(urls) {
@@ -267,7 +285,8 @@ async function renderDirectory() {
     ...business,
     logo: findBusinessLogo(business, ribbonFiles)
   }));
-  renderCards(members, membersGrid);
+  allMembers = members;
+  renderCards(allMembers, membersGrid);
   renderBusinessFilters(businesses);
   renderFilteredBusinesses();
   if (memberCount) {
@@ -275,9 +294,13 @@ async function renderDirectory() {
   }
 }
 
-function uniqueValues(items, key) {
-  return [...new Set(items.map((item) => item[key]).filter(Boolean))]
-    .sort((first, second) => first.localeCompare(second, "es", { sensitivity: "base" }));
+// El valor del filtro siempre es el texto en español; la etiqueta sigue el idioma activo.
+function uniqueOptions(items, key) {
+  const labels = new Map(items.filter((item) => item[key]).map((item) => [item[key], profileText(item, key)]));
+
+  return [...labels]
+    .map(([value, label]) => ({ value, label }))
+    .sort((first, second) => first.label.localeCompare(second.label, "es", { sensitivity: "base" }));
 }
 
 function getFilterValue(trigger) {
@@ -329,7 +352,7 @@ function renderFilterOptions(trigger, menu, values, selectedValue) {
   }
 
   menu.innerHTML = "";
-  const options = [{ value: "", label: t("community.all", "Todas") }, ...values.map((value) => ({ value, label: value }))];
+  const options = [{ value: "", label: t("community.all", "Todas") }, ...values];
 
   options.forEach((option) => {
     const button = document.createElement("button");
@@ -360,8 +383,8 @@ function renderBusinessFilters(businesses) {
     return;
   }
 
-  renderFilterOptions(generationFilter, generationFilterMenu, uniqueValues(businesses, "generation"), getFilterValue(generationFilter));
-  renderFilterOptions(categoryFilter, categoryFilterMenu, uniqueValues(businesses, "category"), getFilterValue(categoryFilter));
+  renderFilterOptions(generationFilter, generationFilterMenu, uniqueOptions(businesses, "generation"), getFilterValue(generationFilter));
+  renderFilterOptions(categoryFilter, categoryFilterMenu, uniqueOptions(businesses, "category"), getFilterValue(categoryFilter));
 }
 
 function renderFilteredBusinesses() {
@@ -733,19 +756,57 @@ function findImageBounds(image) {
   };
 }
 
+// Grosor en pantalla del borde blanco de cada logo (igual al margen de .has-outline en styles.css).
+const ribbonOutlineWidth = 12;
+
+// Borde blanco parejo: engorda la silueta del logo y la pone detrás del original, que no se modifica.
+function addRibbonOutline(logo, outlineWidth) {
+  const createLayer = () => {
+    const layer = document.createElement("canvas");
+    layer.width = logo.width;
+    layer.height = logo.height;
+    return layer;
+  };
+
+  let outline = createLayer();
+  const silhouetteContext = outline.getContext("2d");
+  silhouetteContext.drawImage(logo, 0, 0);
+  silhouetteContext.globalCompositeOperation = "source-in";
+  silhouetteContext.fillStyle = "#ffffff";
+  silhouetteContext.fillRect(0, 0, logo.width, logo.height);
+
+  // Pasos cada vez mayores (suman 1) para no dejar huecos alrededor de los trazos finos.
+  [1 / 12, 2 / 12, 3 / 12, 6 / 12].forEach((part) => {
+    const wider = createLayer();
+    const context = wider.getContext("2d");
+    context.drawImage(outline, 0, 0);
+    for (let step = 0; step < 16; step += 1) {
+      const angle = (step / 16) * Math.PI * 2;
+      context.drawImage(outline, Math.cos(angle) * outlineWidth * part, Math.sin(angle) * outlineWidth * part);
+    }
+    outline = wider;
+  });
+
+  outline.getContext("2d").drawImage(logo, 0, 0);
+  return outline;
+}
+
 function normalizeRibbonImage(image) {
   const cachedSource = ribbonImageCache.get(image.currentSrc || image.src);
 
   if (cachedSource) {
     image.src = cachedSource;
-    image.classList.add("is-normalized");
+    image.classList.add("is-normalized", "has-outline");
     return;
   }
 
   try {
     const bounds = findImageBounds(image);
-    const outputSize = 320;
-    const contentSize = 284;
+    // El doble exacto del tamaño en pantalla, para que el navegador lo reduzca sin desenfoque.
+    const shownSize = Math.min(image.clientWidth, image.clientHeight) || 112;
+    const density = Math.max(window.devicePixelRatio || 1, 1) * 2;
+    const outputSize = Math.round((shownSize + ribbonOutlineWidth * 2) * density);
+    const contentSize = Math.round(shownSize * density * 0.89);
     const scale = Math.min(contentSize / bounds.width, contentSize / bounds.height);
     const drawWidth = Math.max(1, Math.round(bounds.width * scale));
     const drawHeight = Math.max(1, Math.round(bounds.height * scale));
@@ -754,6 +815,7 @@ function normalizeRibbonImage(image) {
 
     canvas.width = outputSize;
     canvas.height = outputSize;
+    context.imageSmoothingQuality = "high";
     context.clearRect(0, 0, outputSize, outputSize);
     context.drawImage(
       image,
@@ -767,10 +829,10 @@ function normalizeRibbonImage(image) {
       drawHeight
     );
 
-    const normalizedSource = canvas.toDataURL("image/png");
+    const normalizedSource = addRibbonOutline(canvas, ribbonOutlineWidth * density).toDataURL("image/png");
     ribbonImageCache.set(image.currentSrc || image.src, normalizedSource);
     image.src = normalizedSource;
-    image.classList.add("is-normalized");
+    image.classList.add("is-normalized", "has-outline");
   } catch (error) {
     console.error(error);
     image.classList.add("is-normalized");
@@ -789,6 +851,9 @@ async function renderBusinessRibbon() {
   if (files.length === 0) {
     return;
   }
+
+  // Misma velocidad sin importar cuántos logos haya.
+  businessRibbonTrack.style.animationDuration = `${files.length * 2.6}s`;
 
   [...files, ...files].forEach((file) => {
     const item = document.createElement("div");
@@ -972,19 +1037,21 @@ function renderCards(items, container) {
 
     if (cardsAreLinks) {
       card.href = item.url;
-      card.setAttribute("aria-label", `Ver perfil de ${item.name}`);
+      card.setAttribute("aria-label", t("community.viewProfile", "Ver perfil de {name}").replace("{name}", item.name));
     }
 
+    const logoLabel = t("community.logo", "Logo de {name}").replace("{name}", item.name);
+    const photoLabel = t("community.photo", "Vista previa de foto de {name}").replace("{name}", item.name);
     const preview = item.logo
-      ? `<div class="photo-preview has-logo"><img src="${item.logo}" alt="Logo de ${item.name}" loading="lazy"></div>`
-      : `<div class="photo-preview" aria-label="Vista previa de foto de ${item.name}">${item.initials}</div>`;
+      ? `<div class="photo-preview has-logo"><img src="${item.logo}" alt="${logoLabel}" loading="lazy"></div>`
+      : `<div class="photo-preview" aria-label="${photoLabel}">${item.initials}</div>`;
 
     card.innerHTML = `
       ${preview}
       <div class="card-body">
-        <span class="card-meta">${item.role}</span>
+        <span class="card-meta">${profileText(item, "role")}</span>
         <h4>${item.name}</h4>
-        <p>${item.description}</p>
+        <p>${profileText(item, "description")}</p>
       </div>
     `;
     container.appendChild(card);
@@ -1106,7 +1173,9 @@ window.i18n?.onChange(() => {
   updateBenefitsLabel();
   updateEligibility();
   refreshCountLabels();
+  renderCards(allMembers, membersGrid);
   renderBusinessFilters(allBusinesses);
+  renderFilteredBusinesses();
   greet();
   loadFaqItems();
 });
