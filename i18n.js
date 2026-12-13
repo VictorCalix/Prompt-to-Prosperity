@@ -197,10 +197,10 @@
     "alliance.embassy": "U.S. Embassy in Tegucigalpa",
     "alliance.partners": "In partnership with",
     "alliance.funding": "Funded by the U.S. Department of State through the Alumni Engagement Innovation Fund (AEIF).",
-    "alliance.chip.1": "★ U.S. Embassy in Honduras · Program support",
+    "alliance.chip.1": "★ U.S. Embassy in Honduras · Program sponsor",
     "alliance.chip.2": "U.S. Department of State · Alumni Engagement Innovation Fund (AEIF)",
-    "alliance.chip.3": "Asociación Despierta Honduras (ADH) · Partner",
-    "alliance.chip.4": "Banco Atlántida · Partner",
+    "alliance.chip.3": "Asociación Despierta Honduras (ADH) · Strategic partner",
+    "alliance.chip.4": "Banco Atlántida · Strategic partner",
     "alliance.chip.5": "#ExchangeAlumni · Fulbright – Banco Atlántida",
 
     "apply.eyebrow": "Applications open",
