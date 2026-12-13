@@ -804,7 +804,7 @@ function normalizeRibbonImage(image) {
     const bounds = findImageBounds(image);
     // El doble exacto del tamaño en pantalla, para que el navegador lo reduzca sin desenfoque.
     const shownSize = Math.min(image.clientWidth, image.clientHeight) || 112;
-    const density = Math.max(window.devicePixelRatio || 1, 1) * 2;
+    const density = Math.max((window.devicePixelRatio || 1) * (image.currentCSSZoom || 1), 1) * 2;
     const outputSize = Math.round((shownSize + ribbonOutlineWidth * 2) * density);
     const contentSize = Math.round(shownSize * density * 0.89);
     const scale = Math.min(contentSize / bounds.width, contentSize / bounds.height);

@@ -3509,9 +3509,18 @@ main {
   }
 }
 
-/* --- Comunidad: contenido al 80 % en pantallas grandes --- */
+/* --- Pantallas grandes: portada al 90 % y Comunidad al 80 % --- */
 
 @media (min-width: 981px) {
+  #inicio {
+    zoom: 0.9;
+  }
+
+  /* vh no se reduce con zoom: se compensa para que la portada llene lo mismo. */
+  #inicio .hero {
+    min-height: min(calc(86vh / 0.9), 820px);
+  }
+
   .community-page {
     zoom: 0.8;
   }
