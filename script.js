@@ -18,14 +18,14 @@ const businessRibbonManifestUrl = "assets/Negocios%20Cinta/manifest.json";
 const legacyMembers = [
   {
     name: "Katheryne Lara",
-    role: "Líder de proyecto y estratega del programa de SI",
+    role: "Líder de Proyecto y Estratega del Programa de SI",
     description: "Organiza actividades, alianzas y seguimiento de los emprendedores.",
     initials: "KL",
     url: "pages/miembros/Katheryne-Lara.html"
   },
   {
     name: "Victor Calix",
-    role: "Desarrollo web",
+    role: "Desarrollador Web",
     description: "Desarrolla el sitio web de Prompt to Prosperity.",
     initials: "VC",
     url: "pages/miembros/Victor-Calix.html"
